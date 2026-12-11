@@ -6,6 +6,7 @@ import { ActionLink, Surface } from '@/components/ui';
 import { ProductShowcase } from '@/components/home/product-showcase';
 import { capabilities } from '@/lib/home';
 import { projects } from '@/lib/work';
+import {InterfacePreview} from '@/components/interface-preview';
 import { entryId } from '@/lib/experience.mjs';
 import '../styles/home.css';
 
@@ -36,7 +37,7 @@ export default function Home(){
    <section className="home-section home-intro"><p className="ui-eyebrow">Industries</p><div><h2>Technology in context.</h2><p className="home-lead">Explore how our products and solutions can address the needs of different industries.</p><ActionLink href="/industries" variant="outline">Explore industries</ActionLink></div></section>
    <section className="home-section" id="selected-work" aria-labelledby="work-heading">
      <div className="home-section-head"><div><p className="ui-eyebrow">04 / Our work</p><h2 id="work-heading">Ideas into reality.</h2><p className="home-lead">Explore selected engineering, design and digital technology projects.</p></div><ActionLink href="/work" variant="outline">Explore work</ActionLink></div>
-     <div className="home-work-grid">{projects.map(item=><Link className="home-work-card ui-interactive" href={'/work/'+item.slug} key={item.slug}><div className="home-work-visual" aria-hidden="true">{item.asset?<Image src={item.asset} alt="" width={112} height={112} unoptimized style={{objectFit:'contain',borderRadius:'12px',background:'#EAF6FF'}}/>:<strong style={{color:'#EAF6FF',letterSpacing:'.14em'}}>{item.title}</strong>}</div><div className="home-work-copy"><p className="ui-eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.summary}</p></div></Link>)}</div>
+     <div className="home-work-grid">{projects.map(item=><Link className="home-work-card ui-interactive" href={'/work/'+item.slug} key={item.slug}><InterfacePreview slug={item.slug}/><div className="home-work-copy"><p className="ui-eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.summary}</p></div></Link>)}</div>
    </section>
    <section className="home-section home-innovation" aria-labelledby="innovation-heading">
      <div className="home-innovation-art" aria-hidden="true"><div className="home-innovation-grid"/><div className="home-innovation-ring"/><div className="home-innovation-center"/></div>

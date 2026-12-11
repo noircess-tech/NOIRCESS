@@ -2,6 +2,7 @@
 @import "../styles/components.css";
 @import "../styles/motion.css";
 @import "../styles/experience.css";
+@import "../styles/interface-preview.css";
 *,*::before,*::after { box-sizing:border-box; }
 html { scroll-padding-top:6rem; }
 body { margin:0; background:var(--page-bg); color:var(--text); font:var(--text-base)/1.65 var(--font-body); min-width:0; }

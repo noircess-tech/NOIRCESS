@@ -1,6 +1,6 @@
 import {pageSeo} from '@/lib/seo.mjs';
 import type { Metadata } from 'next';
-import Image from 'next/image';
+import {InterfacePreview} from '@/components/interface-preview';
 import { ActionLink, Surface } from '@/components/ui';
 import { products } from '@/lib/products';
 import { entryId } from '@/lib/experience.mjs';
@@ -16,7 +16,7 @@ export default function ProductsPage(){
      <p className="ui-eyebrow">01 / Our technologies</p><h2 id="ecosystem-title">Four products. One vision.</h2>
      <div className="products-grid">{products.map(product=><article className="product-card" id={entryId(product.entry)} key={product.slug}>
        <span id={product.slug} className="product-legacy-anchor" aria-hidden="true"/>
-       <div className="product-card-art"><span className="product-index">{product.number} / 04</span><div className="product-logo"><Image src={product.logo} alt={product.name+' brand mark'} fill sizes="144px"/></div></div>
+       <div className="product-card-art"><InterfacePreview slug={product.slug}/></div>
        <div className="product-card-copy"><p className="ui-eyebrow">{product.category}</p><h3>{product.name}</h3><p>{product.description}</p><ActionLink href={'/products/'+product.slug} variant="outline">Explore {product.name}</ActionLink></div>
      </article>)}</div>
    </section>
