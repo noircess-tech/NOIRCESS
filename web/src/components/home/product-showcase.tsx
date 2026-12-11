@@ -17,7 +17,7 @@ export function ProductShowcase(){
     <article className="home-product-feature" aria-label="Featured product" aria-live="polite">
       <div className="home-product-art" key={product.name}>
         <span className="home-product-orbit" aria-hidden="true"/>
-        <span className="home-product-logo"><Image src={product.logo} alt={product.name+' brand mark'} fill sizes="(max-width: 640px) 108px, 144px" unoptimized /></span>
+        <span className="home-product-logo"><Image src={product.logo} alt={product.name+' brand mark'} fill sizes="(max-width: 640px) 108px, 144px" /></span>
         <span className="home-product-index" aria-hidden="true">{product.number} / 04</span>
       </div>
       <div className="home-product-copy">

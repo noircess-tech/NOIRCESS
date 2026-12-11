@@ -1,3 +1,4 @@
+import {pageSeo} from '@/lib/seo.mjs';
 import type {Metadata} from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,7 +10,7 @@ import '../../../styles/solutions.css';
 type Props={params:Promise<{solution:string}>};
 export const dynamicParams=false;
 export function generateStaticParams(){return capabilities.map(item=>({solution:item.slug}));}
-export async function generateMetadata({params}:Props):Promise<Metadata>{const item=getCapability((await params).solution);return item?{title:item.title,description:item.copy}:{};}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const item=getCapability((await params).solution);return item?{...pageSeo('/solutions/'+item.slug),title:item.title,description:item.copy}:{};}
 export default async function SolutionPage({params}:Props){
  const item=getCapability((await params).solution);if(!item)notFound();
  const enquiry='/contact?solution='+item.slug;

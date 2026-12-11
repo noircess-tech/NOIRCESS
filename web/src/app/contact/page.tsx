@@ -1,9 +1,10 @@
+import {pageSeo} from '@/lib/seo.mjs';
 import type {Metadata} from 'next';
 import {Suspense} from 'react';
 import {ActionLink,Surface} from '@/components/ui';
 import {ContextualWizard} from '@/components/contact/enquiry-wizard';
 import '../../styles/contact.css';
-export const metadata:Metadata={title:'Contact',description:'Discuss projects, consultations, partnerships and technical support with NOIRCESS.'};
+export const metadata:Metadata={...pageSeo('/contact'),title:'Contact',description:'Discuss projects, consultations, partnerships and technical support with NOIRCESS.'};
 const faqs=[['How do I request a quotation?','Tell us about your project using the enquiry wizard. Pricing depends on the agreed scope and requirements.'],['Can I request a custom software solution?','Yes. We can explore custom software, integrations and digital workflows based on your organisation’s needs.'],['How long does a project take?','Timelines depend on scope, complexity and deliverables, and are agreed during planning.'],['Do you work with startups and enterprises?','We discuss requirements with startups, SMEs and enterprises and assess suitable approaches.'],['Can we collaborate remotely?','Contact us to discuss your location, project requirements and remote collaboration options.']];
 export default function ContactPage(){return <div className="contact-page">
  <section className="contact-hero"><div><p className="ui-eyebrow">Contact / NOIRCESS</p><h1>Let’s build something meaningful.</h1><p>Tell us what you want to create, improve or explore.</p><ActionLink href="#start-enquiry">Start a conversation</ActionLink></div><div className="contact-art" aria-hidden="true"><i/><i/><i/></div></section>

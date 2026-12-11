@@ -14,7 +14,7 @@ try{
    const card=page.locator('.company-team-card').filter({has:page.getByRole('heading',{name,exact:true})});
    assert.equal(await card.count(),1);
    await card.getByText(role,{exact:true}).waitFor();
-   const img=card.locator('img');assert.ok((await img.getAttribute('src')).endsWith('/'+filename));await img.evaluate(el=>el.decode());
+   const img=card.locator('img');const src=new URL(await img.getAttribute('src'),base);assert.ok((src.searchParams.get('url')||src.pathname).endsWith('/'+filename));await img.evaluate(el=>el.decode());
   }
   for(const id of ['our-story','mission','vision','values','innovation','core-team','culture','our-journey','partnerships'])assert.equal(await page.locator('#'+id).count(),1);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Company overflow '+width);

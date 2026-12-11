@@ -1,3 +1,5 @@
+import type {Metadata} from 'next';
+import {pageSeo} from '@/lib/seo.mjs';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ActionLink, Surface } from '@/components/ui';
@@ -7,6 +9,7 @@ import { projects } from '@/lib/work';
 import { entryId } from '@/lib/experience.mjs';
 import '../styles/home.css';
 
+export const metadata:Metadata={...pageSeo('/'),description:'NOIRCESS builds technology products, software and digital experiences.'};
 export default function Home(){
  return <div className="home-page">
    <section className="home-hero" aria-labelledby="home-hero-heading">

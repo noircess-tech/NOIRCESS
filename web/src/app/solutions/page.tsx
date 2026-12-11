@@ -1,10 +1,11 @@
+import {pageSeo} from '@/lib/seo.mjs';
 import type {Metadata} from 'next';
 import {ActionLink,Surface} from '@/components/ui';
 import {capabilities,deliveryStages,engagementModels} from '@/lib/solutions';
 import {SolutionCard} from '@/components/solutions/solution-card';
 import {IndustryExplorer} from '@/components/solutions/industry-explorer';
 import '../../styles/solutions.css';
-export const metadata:Metadata={title:'Solutions',description:'Explore NOIRCESS software engineering, artificial intelligence, digital transformation, creative technology, advisory and IT solutions.'};
+export const metadata:Metadata={...pageSeo('/solutions'),title:'Solutions',description:'Explore NOIRCESS software engineering, artificial intelligence, digital transformation, creative technology, advisory and IT solutions.'};
 export default function SolutionsPage(){return <div className="solutions-page">
  <section className="solutions-hero" aria-labelledby="solutions-title"><div className="solutions-hero-art" aria-hidden="true"><i/><i/><i/><i/></div><div className="solutions-hero-copy"><p className="ui-eyebrow">Engineering. Creativity. Technology.</p><h1 id="solutions-title">Built around your ambitions.</h1><p>From complex challenges to practical digital solutions, we bring the right capabilities together.</p><div className="ui-actions"><ActionLink href="#capabilities">Explore our capabilities</ActionLink><ActionLink href="/contact" variant="outline">Start a project</ActionLink></div></div></section>
  <section className="solutions-section" id="capabilities" aria-labelledby="capabilities-title"><p className="ui-eyebrow">01 / What we do</p><h2 id="capabilities-title">Six capabilities. Connected possibilities.</h2><div className="solutions-grid">{capabilities.map((item,index)=><SolutionCard item={item} index={index} key={item.slug}/>)}</div></section>
