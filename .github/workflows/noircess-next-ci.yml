@@ -72,6 +72,7 @@ jobs:
           done
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/not-a-page)" = 404
           node scripts/browser-experience.mjs
+          node scripts/browser-home.mjs
       - name: Upload validation log
         if: always()
         uses: actions/upload-artifact@v4
