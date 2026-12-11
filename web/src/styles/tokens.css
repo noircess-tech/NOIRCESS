@@ -1,0 +1,99 @@
+/* DS-01 — brand values are immutable; semantic aliases vary by appearance. */
+:root {
+  --noircess-900: #0A1F44;
+  --noircess-800: #0D3E7C;
+  --noircess-600: #1579E6;
+  --noircess-400: #5BAFF9;
+  --noircess-200: #B9DEFF;
+  --noircess-50: #EAF6FF;
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--font-body);
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --heading-xl: clamp(2.75rem, 7vw, 6rem);
+  --heading-lg: clamp(2rem, 4.5vw, 3.5rem);
+  --heading-md: clamp(1.25rem, 2.2vw, 1.75rem);
+  --space-1: .25rem;
+  --space-2: .5rem;
+  --space-3: .75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --section-space: clamp(3rem, 8vw, 7rem);
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --content-width: 80rem;
+  --radius-sm: .625rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+  --radius-pill: 999px;
+  --motion-fast: 160ms;
+  --motion-normal: 280ms;
+  --motion-slow: 520ms;
+  --ease-out: cubic-bezier(.22,1,.36,1);
+}
+:root, [data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: var(--noircess-900);
+  --surface-bg: var(--noircess-800);
+  --text: var(--noircess-50);
+  --text-muted: var(--noircess-200);
+  --link: var(--noircess-200);
+  --primary-bg: var(--noircess-200);
+  --primary-text: var(--noircess-900);
+  --primary-hover: var(--noircess-400);
+  --focus: var(--noircess-400);
+  --control-border: var(--noircess-400);
+  --decorative-border: rgba(185,222,255,.23);
+  --glass-solid: var(--noircess-800);
+  --glass-bg: rgba(13,62,124,.88);
+  --recessed-bg: #081A39;
+  --shadow-dark: rgba(2,12,31,.65);
+  --shadow-light: rgba(91,175,249,.18);
+  --ambient: rgba(21,121,230,.24);
+}
+[data-theme="light"] {
+  color-scheme: light;
+  --page-bg: var(--noircess-50);
+  --surface-bg: var(--noircess-200);
+  --text: var(--noircess-900);
+  --text-muted: var(--noircess-800);
+  --link: var(--noircess-800);
+  --primary-bg: var(--noircess-800);
+  --primary-text: var(--noircess-50);
+  --primary-hover: var(--noircess-900);
+  --focus: var(--noircess-800);
+  --control-border: var(--noircess-800);
+  --decorative-border: rgba(13,62,124,.2);
+  --glass-solid: var(--noircess-200);
+  --glass-bg: rgba(234,246,255,.92);
+  --recessed-bg: #D9EDFF;
+  --shadow-dark: rgba(13,62,124,.15);
+  --shadow-light: rgba(255,255,255,.95);
+  --ambient: rgba(91,175,249,.22);
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]), [data-theme="system"] {
+    color-scheme: light;
+    --page-bg: var(--noircess-50);
+    --surface-bg: var(--noircess-200);
+    --text: var(--noircess-900);
+    --text-muted: var(--noircess-800);
+    --link: var(--noircess-800);
+    --primary-bg: var(--noircess-800);
+    --primary-text: var(--noircess-50);
+    --primary-hover: var(--noircess-900);
+    --focus: var(--noircess-800);
+    --control-border: var(--noircess-800);
+    --decorative-border: rgba(13,62,124,.2);
+    --glass-solid: var(--noircess-200);
+    --glass-bg: rgba(234,246,255,.92);
+    --recessed-bg: #D9EDFF;
+    --shadow-dark: rgba(13,62,124,.15);
+    --shadow-light: rgba(255,255,255,.95);
+    --ambient: rgba(91,175,249,.22);
+  }
+}
