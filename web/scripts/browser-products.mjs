@@ -20,7 +20,7 @@ try{
    await page.getByRole('heading',{level:1,name,exact:true}).waitFor();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Product detail overflow '+name+' '+width);
    await page.getByRole('img',{name:name+' brand mark'}).evaluate(img=>img.decode());
-   const visual=page.locator('main .digital-visual');await visual.waitFor();if(name==='HAULO')await visual.locator('img').evaluate(img=>img.decode());else assert.equal(await visual.getAttribute('data-interface'),slug);
+   const visual=page.locator('main .digital-visual');await visual.waitFor();assert.equal(await visual.getAttribute('data-interface'),slug);await visual.locator('img').evaluate(img=>img.decode());
    const steps=page.getByRole('group',{name:'Illustrative workflow steps'}).getByRole('button');
    assert.equal(await steps.count(),3);
    await steps.nth(2).click();

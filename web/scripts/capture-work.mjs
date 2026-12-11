@@ -5,7 +5,7 @@ const output=process.env.SCREENSHOT_DIR||'/tmp/noircess-work-screenshots';
 await mkdir(output,{recursive:true});
 const browser=await chromium.launch({headless:true});
 try{
- for(const width of [360,1440]){
+ for(const width of [360,768,1440]){
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:'dark'});
   for(const [name,route] of [['home','/'],['industries','/industries'],['products','/products'],['company','/company'],['contact','/contact'],['work','/work'],['noircess-website','/work/noircess-website'],['stoxa','/work/stoxa'],['syvon','/work/syvon'],['novara','/work/novara']]){
    await page.goto(base+route);
@@ -15,5 +15,5 @@ try{
   }
   await page.close();
  }
- console.log('Captured actual NOIRCESS branch renders at 360 and 1440px.');
+ console.log('Captured actual NOIRCESS branch renders at 360, 768 and 1440px.');
 }finally{await browser.close();}

@@ -19,7 +19,7 @@ try{
    assert.equal(await button.getAttribute('aria-pressed'),'true');
    await feature.getByRole('heading',{name:product,exact:true}).waitFor();
    const visual=feature.locator('.digital-visual');await visual.waitFor();
-   if(product==='HAULO')await visual.locator('img').evaluate(img=>img.decode());else assert.equal(await visual.getAttribute('data-interface'),product.toLowerCase());
+   assert.equal(await visual.getAttribute('data-interface'),product.toLowerCase());await visual.locator('img').evaluate(img=>img.decode());
    const href=await feature.getByRole('link',{name:'Discover '+product}).getAttribute('href');
    assert.ok(href?.startsWith('/products#'));
   }
