@@ -7,7 +7,7 @@ import { Suspense } from 'react';
 import { ContextualEnquiry, EnquiryForm } from '@/components/contact/legacy-enquiry';
 type Props = {params: Promise<{section:string}>};
 export const dynamicParams = false;
-export function generateStaticParams(){return sections.filter(s=>s.slug!=='products'&&s.slug!=='solutions').map(s=>({section:s.slug}));}
+export function generateStaticParams(){return sections.filter(s=>s.slug!=='products'&&s.slug!=='solutions'&&s.slug!=='work').map(s=>({section:s.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{const {section}=await params;const page=sections.find(s=>s.slug===section);return page?{title:page.title,description:page.description}:{};}
 export default async function SectionPage({params}:Props){
  const {section}=await params;

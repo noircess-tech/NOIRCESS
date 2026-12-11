@@ -1,0 +1,12 @@
+import type {Metadata} from 'next';
+import Image from 'next/image';
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {ActionLink,Surface} from '@/components/ui';
+import {getProject,projects} from '@/lib/work';
+import '../../../styles/work.css';
+type Props={params:Promise<{project:string}>};
+export const dynamicParams=false;
+export function generateStaticParams(){return projects.map(p=>({project:p.slug}));}
+export async function generateMetadata({params}:Props):Promise<Metadata>{const p=getProject((await params).project);return p?{title:p.title+' — Work',description:p.summary}:{};}
+export default async function WorkDetail({params}:Props){const p=getProject((await params).project);if(!p)notFound();return <div className="work-page"><nav className="work-breadcrumb" aria-label="Breadcrumb"><Link href="/work">Work</Link><span aria-hidden="true">/</span><span aria-current="page">{p.title}</span></nav><section className="work-hero work-detail-hero"><div className="work-hero-art" aria-hidden="true"><i/><i/><i/></div><div><p className="ui-eyebrow">{p.kind} / {p.category}</p><h1>{p.title}</h1><p>{p.summary}</p><ActionLink href={p.related}>Explore related technology</ActionLink></div>{p.asset?<div className="work-brand-mark"><Image src={p.asset} fill sizes="160px" alt={p.title+' brand asset'} unoptimized/></div>:<span className="work-text-mark">NOVARA</span>}</section><section className="work-section"><p className="ui-eyebrow">01 / Project context</p><h2>Overview.</h2><p>{p.context}</p><div className="ui-bento">{p.focus.map(f=><Surface kind="glass" key={f}><h3>{f}</h3></Surface>)}</div></section><section className="work-section"><p className="ui-eyebrow">02 / Engineering & design</p><h2>Our approach.</h2><p>{p.approach}</p></section><section className="work-section"><Surface kind="raised"><p className="ui-eyebrow">03 / Project status</p><h2>Progress and evidence.</h2><p>{p.status}</p></Surface></section><section className="work-section"><h2>Explore more work.</h2><div className="ui-bento">{projects.filter(other=>other.slug!==p.slug).map(other=><Surface kind="flat" key={other.slug}><h3>{other.title}</h3><ActionLink href={'/work/'+other.slug} variant="outline">Explore {other.title}</ActionLink></Surface>)}</div></section><section className="work-cta"><h2>Have a project in mind?</h2><ActionLink href="/contact">Contact NOIRCESS</ActionLink></section></div>;}

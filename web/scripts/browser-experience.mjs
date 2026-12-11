@@ -17,7 +17,7 @@ try {
  const input=search.getByRole('searchbox');
  await desktop.waitForFunction(()=>document.activeElement?.id==='global-search-input');
  await input.fill('stoxa');
- const match=search.getByRole('link',{name:/STOXA/});
+ const match=search.locator('a[href="/products#stoxa-enterprise-technology"]');
  await match.waitFor();
  assert.equal(await match.getAttribute('href'),'/products#stoxa-enterprise-technology');
  await input.fill('unknownzzz');

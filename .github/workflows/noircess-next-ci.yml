@@ -76,12 +76,14 @@ jobs:
           home_result=0
           products_result=0
           solutions_result=0
+          work_result=0
           node scripts/browser-experience.mjs || shell_result=$?
           node scripts/browser-home.mjs || home_result=$?
           node scripts/browser-products.mjs || products_result=$?
           node scripts/browser-solutions.mjs || solutions_result=$?
-          echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result; products suite exit: $products_result; solutions suite exit: $solutions_result"
-          test "$shell_result" = 0 && test "$home_result" = 0 && test "$products_result" = 0 && test "$solutions_result" = 0
+          node scripts/browser-work.mjs || work_result=$?
+          echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result; products suite exit: $products_result; solutions suite exit: $solutions_result; work suite exit: $work_result"
+          test "$shell_result" = 0 && test "$home_result" = 0 && test "$products_result" = 0 && test "$solutions_result" = 0 && test "$work_result" = 0
       - name: Upload validation log
         if: always()
         uses: actions/upload-artifact@v4

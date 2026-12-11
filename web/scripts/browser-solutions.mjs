@@ -28,7 +28,7 @@ try{
    assert.ok((await response.text()).includes('id="'+target.hash.slice(1)+'"'),'Missing work anchor '+work);
    await page.getByRole('link',{name:'Discuss this solution',exact:true}).click();
    await page.waitForURL('**/contact?solution='+slug);
-   await page.getByText(title,{exact:true}).waitFor();
+   await page.locator('main form strong').getByText(title,{exact:true}).waitFor();
    assert.ok((await page.getByRole('textbox',{name:'Message'}).inputValue()).includes(title));
    await page.goto(base+'/solutions');
   }
