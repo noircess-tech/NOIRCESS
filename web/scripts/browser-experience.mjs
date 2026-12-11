@@ -59,7 +59,7 @@ try {
  await menu.getByRole('link',{name:'Company',exact:true}).click();
  await mobile.waitForURL('**/company');
  await menu.waitFor({state:'hidden'});
- await mobile.getByRole('heading',{name:'Company',exact:true}).waitFor();
+ await mobile.getByRole('heading',{level:1,name:'Technology with purpose.',exact:true}).waitFor();
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.equal(await mobile.locator('.page-transition').evaluate(el=>getComputedStyle(el).animationName),'none');
  const missing=await desktop.goto(base+'/not-a-page');

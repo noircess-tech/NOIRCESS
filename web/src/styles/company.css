@@ -1,0 +1,42 @@
+/* WS-08 */
+.company-page{min-width:0;padding-bottom:var(--space-8)}
+.company-page .company-hero{position:relative;isolation:isolate;display:flex;align-items:center;overflow:hidden;min-height:clamp(26rem,50vw,40rem);margin:0;padding:clamp(1.25rem,6vw,4.5rem);background:#0A1F44;color:#EAF6FF;border:1px solid #B9DEFF40;border-radius:var(--radius-xl)}
+.company-hero-copy{position:relative;max-width:46rem;z-index:1;min-width:0}
+.company-hero h1{font-size:clamp(2.6rem,7vw,6.2rem);max-width:13ch;overflow-wrap:anywhere}
+.company-hero p,.company-cta p{color:#B9DEFF}
+.company-hero .ui-button[data-variant=primary],.company-cta .ui-button{background:#B9DEFF;color:#0A1F44}
+.company-hero .ui-button[data-variant=primary]:hover,.company-cta .ui-button:hover{background:#5BAFF9}
+.company-hero .ui-button[data-variant=outline]{color:#EAF6FF;border-color:#B9DEFF;background:#0A1F44}
+.company-hero :focus-visible,.company-cta :focus-visible{outline-color:#5BAFF9}
+.company-art{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 84% 50%,#1579E670,transparent 58%),linear-gradient(110deg,#0A1F44 35%,#0D3E7C)}
+.company-art i{position:absolute;right:4%;top:50%;width:min(45vw,34rem);aspect-ratio:1;border-radius:50%;border:1px solid #B9DEFF60;transform:translateY(-50%) rotate(-30deg) scaleY(.6)}
+.company-art i:nth-child(2){transform:translateY(-50%) rotate(35deg) scaleY(.45)}
+.company-art i:nth-child(3){transform:translateY(-50%) rotate(90deg) scaleY(.65)}
+.company-art b{position:absolute;right:17%;top:50%;width:min(19vw,14rem);aspect-ratio:1;border-radius:50%;transform:translateY(-50%);background:radial-gradient(circle at 30% 25%,#B9DEFF,#1579E6 38%,#0D3E7C 70%);box-shadow:0 0 50px #1579E670}
+.company-page .company-section{margin:clamp(3.5rem,8vw,7rem) 0}
+.company-section h2{max-width:22ch}
+.company-lead{font-size:var(--text-lg);color:var(--text-muted)}
+.company-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);gap:clamp(1rem,4vw,3rem)}
+.company-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.company-pair .ui-surface{min-height:14rem}
+.company-pair h3{font-size:clamp(1.6rem,3vw,2.5rem)}
+.company-values{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-top:2rem}
+.company-values p,.company-pair p{color:var(--text-muted)}
+.company-actions{margin-top:1.5rem}
+.company-team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem;align-items:start}
+.company-team-card{min-width:0;overflow:hidden;background:var(--glass-solid);border:1px solid var(--decorative-border);border-radius:var(--radius-lg)}
+.company-team-card[data-lead=true]{grid-row:span 2}
+.company-portrait{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--recessed-bg)}
+.company-team-card[data-lead=true] .company-portrait{aspect-ratio:3/4}
+.company-portrait img{object-fit:cover;object-position:center 32%}
+.company-team-index{position:absolute;right:.75rem;top:.75rem;border:1px solid #B9DEFF60;background:#0A1F44;color:#EAF6FF;border-radius:var(--radius-pill);padding:.25rem .65rem;font-size:.75rem}
+.company-team-copy{padding:clamp(1rem,2.5vw,1.5rem)}
+.company-team-copy h3{margin-bottom:.5rem}
+.company-team-copy p{color:var(--text-muted);margin:0}
+.company-story ul{padding-left:1.3rem;margin-bottom:0}
+.company-story li{margin-bottom:.65rem}
+.company-page .company-cta{text-align:center;background:radial-gradient(ellipse at 50% 100%,#0D3E7C,#0A1F44 75%);color:#EAF6FF;border:1px solid #B9DEFF40;border-radius:var(--radius-xl);padding:clamp(2rem,6vw,4.5rem) 1rem}
+.company-cta p{margin-inline:auto}
+@media(max-width:63.99rem){.company-values,.company-team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.company-team-card[data-lead=true]{grid-row:auto;grid-column:1/-1;max-width:28rem;width:100%;justify-self:center}.company-team-card[data-lead=true] .company-portrait{aspect-ratio:4/3}}
+@media(max-width:47.99rem){.company-story,.company-pair{grid-template-columns:1fr}.company-art{opacity:.55}.company-team-grid{gap:.75rem}.company-team-copy h3{font-size:1.15rem}.company-team-copy p{font-size:.875rem}}
+@media(max-width:30rem){.company-team-grid,.company-values{grid-template-columns:1fr}.company-team-card[data-lead=true]{max-width:none}.company-hero .ui-actions .ui-button{width:100%}}
