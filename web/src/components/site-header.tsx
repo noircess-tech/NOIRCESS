@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 import { navigation } from '@/lib/site';
 import { findResults, routeIsActive } from '@/lib/experience.mjs';
 import { searchIndex } from '@/lib/search';
@@ -30,8 +31,7 @@ export function SiteHeader(){
     if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     e.preventDefault();
     search.current?.close();
-    // Native hash navigation preserves the destination and avoids a persistent dialog
-    // when selecting an entry on the route that is already open.
+    flushSync(()=>{setSearchOpen(false);setQuery('');});
     window.location.assign(href);
   }
   useEffect(()=>{
@@ -40,16 +40,21 @@ export function SiteHeader(){
     window.addEventListener('popstate',dismiss);
     return ()=>{window.removeEventListener('hashchange',dismiss);window.removeEventListener('popstate',dismiss);};
   },[]);
+  useEffect(()=>{
+    if(!searchOpen)return;
+    const dialog=search.current;
+    if(dialog&&!dialog.open){dialog.showModal();searchInput.current?.focus();}
+  },[searchOpen]);
   function openSearch(){
     if(menu.current?.open)menu.current.close();
-    if(!search.current?.open){search.current?.showModal();setSearchOpen(true);searchInput.current?.focus();}
+    setSearchOpen(true);
   }
   useEffect(()=>{
     function shortcut(e:KeyboardEvent){
       if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!e.repeat){
         e.preventDefault();
         if(menu.current?.open)menu.current.close();
-        if(!search.current?.open){search.current?.showModal();setSearchOpen(true);searchInput.current?.focus();}
+        setSearchOpen(true);
       }
     }
     document.addEventListener('keydown',shortcut);
@@ -67,7 +72,7 @@ export function SiteHeader(){
       <nav className="desktop-nav" aria-label="Main navigation"><NavLinks pathname={pathname}/></nav>
       <div className="header-actions">
         <div className="desktop-appearance"><AppearanceControl/></div>
-        <button ref={searchButton} className="icon-button" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls="site-search" aria-expanded={searchOpen} onClick={openSearch}><GlyphIcon name="search"/></button>
+        <button ref={searchButton} className="icon-button" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls={searchOpen?"site-search":undefined} aria-expanded={searchOpen} onClick={openSearch}><GlyphIcon name="search"/></button>
         <button ref={menuButton} className="icon-button mobile-menu-button" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded={menuOpen} onClick={()=>{menu.current?.showModal();setMenuOpen(true);}}><GlyphIcon name="menu"/></button>
       </div>
     </div>
@@ -79,7 +84,7 @@ export function SiteHeader(){
         <div className="menu-appearance"><span>Appearance</span><AppearanceControl/></div>
       </div>
     </dialog>
-    <dialog ref={search} id="site-search" className="site-dialog" aria-labelledby="search-title" onClick={backdropClose} onClose={()=>{setQuery('');setSearchOpen(false);searchButton.current?.focus();}}>
+    {searchOpen&&<dialog ref={search} id="site-search" className="site-dialog" aria-labelledby="search-title" onClick={backdropClose} onClose={()=>{setQuery('');setSearchOpen(false);searchButton.current?.focus();}}>
       <div className="dialog-panel">
         <div className="dialog-top"><h2 id="search-title">Search NOIRCESS</h2><button type="button" className="icon-button" aria-label="Close search" onClick={()=>search.current?.close()}><GlyphIcon name="close"/></button></div>
         <label className="sr-only" htmlFor="global-search-input">Search products, solutions and company</label>
@@ -87,6 +92,6 @@ export function SiteHeader(){
         <p className="search-summary" role="status" aria-live="polite">{query.trim()?results.length+' result'+(results.length===1?'':'s'):'Quick links'}</p>
         {results.length?<ul className="search-results">{results.map(result=><li key={result.href}><Link href={result.href} onClick={e=>selectResult(e,result.href)}><strong>{result.title}</strong><span>{result.description}</span></Link></li>)}</ul>:<p>No results. Try a product or solution name.</p>}
       </div>
-    </dialog>
+    </dialog>}
   </header>;
 }

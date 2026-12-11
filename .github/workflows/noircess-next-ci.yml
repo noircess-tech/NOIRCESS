@@ -71,8 +71,13 @@ jobs:
             curl --fail --silent --show-error --location "http://127.0.0.1:3000$route" >/dev/null
           done
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/not-a-page)" = 404
-          node scripts/browser-experience.mjs
-          node scripts/browser-home.mjs
+          # Run both suites even if one fails, then propagate either failure.
+          shell_result=0
+          home_result=0
+          node scripts/browser-experience.mjs || shell_result=$?
+          node scripts/browser-home.mjs || home_result=$?
+          echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result"
+          test "$shell_result" = 0 && test "$home_result" = 0
       - name: Upload validation log
         if: always()
         uses: actions/upload-artifact@v4
