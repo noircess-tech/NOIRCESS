@@ -8,6 +8,6 @@
   .ui-interactive:hover { transform:translateY(-3px); border-color:var(--focus); }
 }
 @media (prefers-reduced-motion:reduce) {
-  *, *::before, *::after { animation-duration:.01ms !important; animation-delay:0ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  *, *::before, *::after { animation-duration:0s !important; animation-delay:0s !important; transition-duration:0s !important; transition-delay:0s !important; scroll-behavior:auto !important; }
   .ui-enter,.ui-interactive:hover,.ui-button:active:not(:disabled) { transform:none; animation:none; }
 }

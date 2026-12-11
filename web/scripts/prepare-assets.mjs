@@ -1,7 +1,8 @@
-import { readdir, mkdir, copyFile, rm } from 'node:fs/promises';
-import { extname, join } from 'node:path';
+import { readdir, mkdir, copyFile, rm, lstat } from 'node:fs/promises';
+import { extname, join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import { publicAssets } from './public-assets.mjs';
 const allowed = new Set(['.svg', '.jpeg', '.jpg', '.png', '.webp', '.avif', '.gif', '.ico']);
 export function isPublicAsset(name) {
   return !name.startsWith('.') && allowed.has(extname(name).toLowerCase());
@@ -20,9 +21,9 @@ export async function prepareAssets() {
   const root = fileURLToPath(new URL('../../assets/', import.meta.url));
   const destination = fileURLToPath(new URL('../public/assets/', import.meta.url));
   await rm(destination, { recursive: true, force: true });
-  await copyPublicAssets(root, destination);
+  for(const path of publicAssets){const from=join(root,path),to=join(destination,path);if(!(await lstat(from)).isFile())throw Error('Non-file public asset: '+path);await mkdir(dirname(to),{recursive:true});await copyFile(from,to);}
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   await prepareAssets();
-  console.log('Generated public image/icon assets; non-image files excluded.');
+  console.log('Generated explicit public asset allowlist.');
 }

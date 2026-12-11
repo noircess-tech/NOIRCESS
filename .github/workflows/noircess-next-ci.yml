@@ -32,6 +32,10 @@ jobs:
           else
             npm install --no-fund --no-audit
           fi
+      - name: Recover generated lockfile without credentials
+        if: hashFiles('web/package-lock.json') != ''
+        run: |
+          node -e 'const p=require("./package-lock.json");for(const x of Object.values(p.packages||{})){if(x.resolved&&!x.resolved.startsWith("https://registry.npmjs.org/"))throw Error("Non-registry dependency");}const s=JSON.stringify(p);for(let i=0;i<s.length;i+=1200)console.log("NOIRCESS_LOCK_"+(i/1200)+":"+s.slice(i,i+1200));console.log("NOIRCESS_LOCK_END:"+s.length);'
       - name: Preserve generated lockfile for review
         uses: actions/upload-artifact@v4
         with:
@@ -56,7 +60,7 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Smoke test six routes and legacy redirects
         run: |
-          npm start -- --hostname 127.0.0.1 --port 3000 > /tmp/noircess-next.log 2>&1 &
+          CONTACT_ALLOWED_ORIGINS=http://127.0.0.1:3000 npm start -- --hostname 127.0.0.1 --port 3000 > /tmp/noircess-next.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for attempt in $(seq 1 30); do

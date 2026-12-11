@@ -30,7 +30,7 @@
 .home-section-head>.ui-button {flex:none}
 .home-showcase {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--space-4)}
 .home-product-options {display:grid;align-content:start;gap:.65rem}
-.home-product-option {display:grid;grid-template-columns:2rem minmax(0,1fr) 12px;align-items:center;text-align:left;gap:.65rem;min-height:76px;padding:1rem;border:1px solid var(--decorative-border);border-radius:var(--radius-md);background:var(--glass-solid);color:var(--text);font:inherit;cursor:pointer;transition:border-color var(--motion-fast),background var(--motion-fast)}
+.home-product-option {display:grid;grid-template-columns:2rem minmax(0,1fr) 12px;align-items:center;text-align:left;gap:.65rem;min-height:76px;padding:1rem;border:1px solid var(--decorative-border);border-radius:var(--radius-md);background:var(--glass-solid);color:var(--text);font:inherit;cursor:pointer;transition:border-color var(--motion-fast)}
 .home-product-option span:nth-child(2){display:grid;line-height:1.35;gap:.25rem}
 .home-product-option small {font-size:.8rem}
 .home-option-number{font-size:.8rem;color:var(--text-muted)}
