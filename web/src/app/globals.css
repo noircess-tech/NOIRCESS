@@ -24,3 +24,5 @@ form { display:grid; gap:var(--space-4); max-width:36rem; }
 .skip { position:fixed; z-index:100; left:1rem; top:1rem; transform:translateY(-200%); background:var(--primary-bg); color:var(--primary-text); padding:.75rem; border-radius:var(--radius-sm); }
 .skip:focus { transform:none; }
 small { color:var(--text-muted); }
+
+.legal-page{max-width:52rem;margin:2rem auto;overflow-wrap:anywhere}.legal-page h2{font-size:var(--heading-md);margin-top:2rem}.footer-legal{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:var(--text-sm)}.footer-legal a{display:inline-flex;align-items:center;min-height:44px}.footer-bottom{flex-wrap:wrap}

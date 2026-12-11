@@ -1,0 +1,4 @@
+export function securityHeaders(production=true,indexing=false){
+ const csp=["default-src 'self'","base-uri 'self'","object-src 'none'","frame-ancestors 'none'","form-action 'self'","script-src 'self' 'unsafe-inline'"+(production?'':" 'unsafe-eval'"),"style-src 'self' 'unsafe-inline'","img-src 'self' data: blob:","font-src 'self' data:","connect-src 'self'"+(production?'':' ws: wss:'),"media-src 'self' blob:","worker-src 'self' blob:","frame-src 'none'"].join('; ');
+ return [{key:'Content-Security-Policy',value:csp},{key:'X-Content-Type-Options',value:'nosniff'},{key:'X-Frame-Options',value:'DENY'},{key:'Referrer-Policy',value:'strict-origin-when-cross-origin'},{key:'Permissions-Policy',value:'camera=(), microphone=(), geolocation=(), payment=()'},...(!indexing?[{key:'X-Robots-Tag',value:'noindex, nofollow'}]:[])];
+}
