@@ -26,6 +26,20 @@ export function SiteHeader(){
   const [menuOpen,setMenuOpen]=useState(false);
   const [searchOpen,setSearchOpen]=useState(false);
   const results=findResults(searchIndex,query);
+  function selectResult(e:MouseEvent<HTMLAnchorElement>,href:string){
+    if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    search.current?.close();
+    // Native hash navigation preserves the destination and avoids a persistent dialog
+    // when selecting an entry on the route that is already open.
+    window.location.assign(href);
+  }
+  useEffect(()=>{
+    const dismiss=()=>{if(search.current?.open)search.current.close();if(menu.current?.open)menu.current.close();};
+    window.addEventListener('hashchange',dismiss);
+    window.addEventListener('popstate',dismiss);
+    return ()=>{window.removeEventListener('hashchange',dismiss);window.removeEventListener('popstate',dismiss);};
+  },[]);
   function openSearch(){
     if(menu.current?.open)menu.current.close();
     if(!search.current?.open){search.current?.showModal();setSearchOpen(true);searchInput.current?.focus();}
@@ -71,7 +85,7 @@ export function SiteHeader(){
         <label className="sr-only" htmlFor="global-search-input">Search products, solutions and company</label>
         <input id="global-search-input" ref={searchInput} className="ui-input search-input" type="search" placeholder="Search products, solutions and more" value={query} onChange={e=>setQuery(e.target.value)} autoComplete="off"/>
         <p className="search-summary" role="status" aria-live="polite">{query.trim()?results.length+' result'+(results.length===1?'':'s'):'Quick links'}</p>
-        {results.length?<ul className="search-results">{results.map(result=><li key={result.href}><Link href={result.href} onClick={()=>search.current?.close()}><strong>{result.title}</strong><span>{result.description}</span></Link></li>)}</ul>:<p>No results. Try a product or solution name.</p>}
+        {results.length?<ul className="search-results">{results.map(result=><li key={result.href}><Link href={result.href} onClick={e=>selectResult(e,result.href)}><strong>{result.title}</strong><span>{result.description}</span></Link></li>)}</ul>:<p>No results. Try a product or solution name.</p>}
       </div>
     </dialog>
   </header>;
