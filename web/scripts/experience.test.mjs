@@ -1,0 +1,7 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {entryId,findResults,routeIsActive,validAppearance} from '../src/lib/experience.mjs';
+const entries=[{title:'Home',description:'Technology',href:'/',kind:'page'},{title:'Products',description:'Technology products',href:'/products',kind:'page'},{title:'STOXA — Enterprise technology',description:'Products',href:'/products#stoxa-enterprise-technology',kind:'entry'},{title:'Software Engineering',description:'Solutions',href:'/solutions#software-engineering',kind:'entry'}];
+test('active navigation matches path boundaries',()=>{assert.equal(routeIsActive('/','/'),true);assert.equal(routeIsActive('/products','/'),false);assert.equal(routeIsActive('/products/stoxa','/products'),true);assert.equal(routeIsActive('/products-old','/products'),false);});
+test('search is case insensitive, prioritizes titles, excludes unpublished results',()=>{assert.equal(findResults(entries,'STOXA')[0].title,entries[2].title);assert.equal(findResults(entries,'software engineering')[0].title,entries[3].title);assert.deepEqual(findResults(entries,'unpublished'),[]);assert.deepEqual(findResults(entries,'').map(e=>e.href),['/','/products']);assert.equal(findResults(entries,'technology',1).length,1);});
+test('entry anchors and appearance normalization are deterministic',()=>{assert.equal(entryId('STOXA — Enterprise technology'),'stoxa-enterprise-technology');assert.equal(validAppearance('dark'),'dark');assert.equal(validAppearance('invalid'),'system');assert.equal(validAppearance(null),'system');});

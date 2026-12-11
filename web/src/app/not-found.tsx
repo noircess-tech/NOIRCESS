@@ -1,2 +1,2 @@
-import Link from 'next/link';
-export default function NotFound(){return <><h1>Page not found</h1><p><Link href="/">Return to NOIRCESS</Link></p></>;}
+import { ActionLink, Surface } from '@/components/ui';
+export default function NotFound(){return <Surface kind="glass" className="not-found"><p className="ui-eyebrow">404 — Page not found</p><h1>Nothing here yet.</h1><p>The page may have moved or no longer exists. Explore NOIRCESS from the homepage.</p><div className="ui-actions"><ActionLink href="/">Return home</ActionLink><ActionLink href="/contact" variant="outline">Contact us</ActionLink></div></Surface>;}
