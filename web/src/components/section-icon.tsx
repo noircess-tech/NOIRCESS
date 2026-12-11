@@ -1,4 +1,9 @@
 const paths={
+ retail:'M3 8h18l-2-5H5L3 8Zm0 0v4a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0V8M5 15v6h14v-6M10 21v-6h4v6',
+ truck:'M2 5h13v13H2zM15 9h4l3 4v5h-7M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z',
+ finance:'M3 9 12 3l9 6H3Zm2 2v7m5-7v7m4-7v7m5-7v7M3 21h18M3 18h18',
+ fashion:'m8 3-5 3-2 5 5 2 1-3v11h10V10l1 3 5-2-2-5-5-3c0 4-8 4-8 0Z',
+ enterprise:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
  company:'M3 21h18M5 21V7l7-4 7 4v14M9 9h1m4 0h1M9 13h1m4 0h1M10 21v-4h4v4',
  products:'M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5',
  solutions:'m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18',
