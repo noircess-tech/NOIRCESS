@@ -74,10 +74,12 @@ jobs:
           # Run both suites even if one fails, then propagate either failure.
           shell_result=0
           home_result=0
+          products_result=0
           node scripts/browser-experience.mjs || shell_result=$?
           node scripts/browser-home.mjs || home_result=$?
-          echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result"
-          test "$shell_result" = 0 && test "$home_result" = 0
+          node scripts/browser-products.mjs || products_result=$?
+          echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result; products suite exit: $products_result"
+          test "$shell_result" = 0 && test "$home_result" = 0 && test "$products_result" = 0
       - name: Upload validation log
         if: always()
         uses: actions/upload-artifact@v4

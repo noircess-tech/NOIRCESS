@@ -1,9 +1,4 @@
-export const products = [
-  {name:'STOXA',category:'Enterprise technology',description:'Connect business operations, processes and workflows through a unified enterprise software experience.',logo:'/assets/images/stoxa.jpeg',entry:'STOXA — Enterprise technology',number:'01'},
-  {name:'ZENTRO',category:'Commerce technology',description:'A product focused on connected commerce and digital retail experiences.',logo:'/assets/images/zentro.jpeg',entry:'ZENTRO — Commerce technology',number:'02'},
-  {name:'FINO',category:'Financial technology',description:'A product exploring simpler digital financial experiences.',logo:'/assets/images/fino.jpeg',entry:'FINO — Financial technology',number:'03'},
-  {name:'HAULO',category:'Mobility technology',description:'A product focused on connected transport and mobility experiences.',logo:'/assets/images/haulo.jpeg',entry:'HAULO — Mobility technology',number:'04'}
-] as const;
+export { products } from './products';
 export const capabilities = [
   {title:'Software Engineering',copy:'Web, mobile and enterprise software built around practical business requirements.',icon:'software'},
   {title:'Artificial Intelligence',copy:'Intelligent systems, automation and AI integration where they add meaningful value.',icon:'ai'},

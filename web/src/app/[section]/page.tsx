@@ -5,7 +5,7 @@ import { entryId } from '@/lib/experience.mjs';
 import { Button, Surface, TextField, TextArea } from '@/components/ui';
 type Props = {params: Promise<{section:string}>};
 export const dynamicParams = false;
-export function generateStaticParams(){return sections.map(s=>({section:s.slug}));}
+export function generateStaticParams(){return sections.filter(s=>s.slug!=='products').map(s=>({section:s.slug}));}
 export async function generateMetadata({params}:Props):Promise<Metadata>{const {section}=await params;const page=sections.find(s=>s.slug===section);return page?{title:page.title,description:page.description}:{};}
 export default async function SectionPage({params}:Props){
  const {section}=await params;

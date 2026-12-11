@@ -1,0 +1,6 @@
+# WS-05 — Products
+PD-01: Four-product ecosystem with original existing brand marks, responsive glass cards, original CSS orbital artwork and product philosophy.
+PD-02: Four dedicated static detail routes under /products/[product], metadata, related products, contact links and legacy anchor compatibility. Six core nav links unchanged.
+PD-03: Product direction based on existing legacy catalogue. STOXA enterprise software; ZENTRO commerce concept; FINO fintech concept; HAULO mobility concept. No availability, regulatory status, transaction capability or launch claims. Interactive workflow is explicitly illustrative, not a live demo. Genuine screenshot/demo and asset provenance verification remain outstanding; existing cross-platform mockups were not represented as actual live screenshots.
+PD-04: Internal product links and contact routes work through the existing shell. Legacy catalogue contains no verified official external product URL; officialUrl remains null, no dead or guessed external URLs published. Owner must confirm destinations before official website links can be added.
+Testing: browser-products.mjs validates three viewport widths, all four detail routes, logo decode, workflow state and unknown-product 404; existing home and shell tests retained. No production deployment or real enquiry submission.
