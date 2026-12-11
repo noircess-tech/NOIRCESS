@@ -25,8 +25,17 @@ try{
    await steps.nth(2).click();
    assert.equal(await steps.nth(2).getAttribute('aria-pressed'),'true');
    await page.getByRole('status').filter({hasText:'Step 3 of 3'}).waitFor();
-   const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
-   assert.equal(await nav.getByRole('link',{name:'Products',exact:true,includeHidden:true}).getAttribute('aria-current'),'page');
+   if(width<1024){
+    await page.getByRole('button',{name:'Open menu',exact:true}).click();
+    const menu=page.getByRole('dialog',{name:'Explore NOIRCESS'});
+    await menu.waitFor();
+    assert.equal(await menu.getByRole('link',{name:'Products',exact:true}).getAttribute('aria-current'),'page');
+    await page.keyboard.press('Escape');
+    await menu.waitFor({state:'hidden'});
+   }else{
+    const nav=page.getByRole('navigation',{name:'Main navigation',exact:true});
+    assert.equal(await nav.getByRole('link',{name:'Products',exact:true}).getAttribute('aria-current'),'page');
+   }
    await page.goto(base+'/products');
   }
   assert.equal((await page.goto(base+'/products/not-a-product')).status(),404);
