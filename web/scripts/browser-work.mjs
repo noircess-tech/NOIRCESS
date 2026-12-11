@@ -27,13 +27,13 @@ try{
    assert.equal(await page.locator('main .digital-visual').count(),1);await page.locator('main .digital-visual img').evaluate(img=>img.decode());
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Work overflow '+slug+' '+width);
    if(slug!=='novara')await page.getByRole('img',{name:title+' brand asset'}).evaluate(img=>img.decode());
-   if(slug!=='novara'){
+   {
     const tile=page.locator('.work-gallery-tile').first();
     await tile.click();
     const viewer=page.getByRole('dialog',{name:'Project image viewer'});
     await viewer.waitFor();
     await viewer.getByRole('img').evaluate(img=>img.decode());
-    if(slug!=='syvon'){
+    if(slug!=='novara'){
      await viewer.getByRole('button',{name:'Next image'}).click();
      await viewer.getByRole('status').filter({hasText:'2 of 2'}).waitFor();
      await page.keyboard.press('ArrowLeft');
