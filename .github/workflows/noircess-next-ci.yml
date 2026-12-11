@@ -50,6 +50,10 @@ jobs:
           test -z "$(find public/assets -type f \( -iname '*.pdf' -o -iname '*.docx' \) -print)"
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
+      - name: Install browser test tooling
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1
+          npx playwright install --with-deps chromium
       - name: Smoke test six routes and legacy redirects
         run: |
           npm start -- --hostname 127.0.0.1 --port 3000 > /tmp/noircess-next.log 2>&1 &
@@ -67,6 +71,7 @@ jobs:
             curl --fail --silent --show-error --location "http://127.0.0.1:3000$route" >/dev/null
           done
           test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/not-a-page)" = 404
+          node scripts/browser-experience.mjs
       - name: Upload validation log
         if: always()
         uses: actions/upload-artifact@v4

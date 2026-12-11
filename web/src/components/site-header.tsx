@@ -58,7 +58,7 @@ export function SiteHeader(){
       </div>
     </div>
     <noscript><nav className="no-js-nav" aria-label="Navigation without JavaScript"><NavLinks pathname={pathname}/></nav></noscript>
-    <dialog ref={menu} id="site-menu" className="site-dialog" aria-labelledby="menu-title" onClick={backdropClose} onClose={()=>{setMenuOpen(false);if(menuButton.current?.getClientRects().length)menuButton.current.focus();}}>
+    <dialog ref={menu} id="site-menu" className="site-dialog" aria-labelledby="menu-title" onClick={backdropClose} onClose={()=>{setMenuOpen(false);if(!search.current?.open){if(menuButton.current?.getClientRects().length)menuButton.current.focus();else searchButton.current?.focus();}}}>
       <div className="dialog-panel">
         <div className="dialog-top"><h2 id="menu-title">Explore NOIRCESS</h2><button type="button" className="icon-button" aria-label="Close menu" onClick={()=>menu.current?.close()}><GlyphIcon name="close"/></button></div>
         <nav className="mobile-nav" aria-label="Mobile navigation"><NavLinks pathname={pathname} onNavigate={()=>menu.current?.close()}/></nav>
