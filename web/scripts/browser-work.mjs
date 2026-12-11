@@ -26,6 +26,22 @@ try{
    await page.getByRole('heading',{level:1,name:title,exact:true}).waitFor();
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Work overflow '+slug+' '+width);
    if(slug!=='novara')await page.getByRole('img',{name:title+' brand asset'}).evaluate(img=>img.decode());
+   if(slug!=='novara'){
+    const tile=page.locator('.work-gallery-tile').first();
+    await tile.click();
+    const viewer=page.getByRole('dialog',{name:'Project image viewer'});
+    await viewer.waitFor();
+    await viewer.getByRole('img').evaluate(img=>img.decode());
+    if(slug!=='syvon'){
+     await viewer.getByRole('button',{name:'Next image'}).click();
+     await viewer.getByRole('status').filter({hasText:'2 of 2'}).waitFor();
+     await page.keyboard.press('ArrowLeft');
+     await viewer.getByRole('status').filter({hasText:'1 of 2'}).waitFor();
+    }
+    await page.keyboard.press('Escape');
+    await viewer.waitFor({state:'hidden'});
+    assert.equal(await tile.evaluate(el=>document.activeElement===el),true);
+   }
    await page.goto(base+'/work');
   }
   for(const id of ['software-engineering','enterprise-systems','digital-experiences','brand-and-creative-design'])assert.equal(await page.locator('#'+id).count(),1);

@@ -2,7 +2,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { ActionLink, Surface } from '@/components/ui';
 import { ProductShowcase } from '@/components/home/product-showcase';
-import { capabilities, practiceAreas } from '@/lib/home';
+import { capabilities } from '@/lib/home';
+import { projects } from '@/lib/work';
 import { entryId } from '@/lib/experience.mjs';
 import '../styles/home.css';
 
@@ -30,8 +31,8 @@ export default function Home(){
      <div className="home-capabilities ui-bento">{capabilities.map((item,index)=><Surface key={item.title} kind={index===0?'glass':index===5?'raised':'flat'} data-wide={index===0||index===5?'true':undefined} className="home-capability ui-interactive"><span className="home-capability-icon"><Image src={'/assets/icons/services/'+item.icon+'.svg'} width={26} height={26} alt="" unoptimized/></span><div><h3><Link href={'/solutions#'+entryId(item.title)}>{item.title}</Link></h3><p>{item.copy}</p></div></Surface>)}</div>
    </section>
    <section className="home-section" id="selected-work" aria-labelledby="work-heading">
-     <div className="home-section-head"><div><p className="ui-eyebrow">04 / Our work</p><h2 id="work-heading">Ideas into reality.</h2><p className="home-lead">Explore the areas where our engineering and creative practice come together.</p></div><ActionLink href="/work" variant="outline">Explore work</ActionLink></div>
-     <div className="home-work-grid">{practiceAreas.map((item,index)=><Link className="home-work-card ui-interactive" href={'/work#'+entryId(item.title)} key={item.title}><div className={'home-work-visual home-work-visual-'+index} aria-hidden="true"><span/><span/><span/></div><div className="home-work-copy"><p className="ui-eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.copy}</p></div></Link>)}</div>
+     <div className="home-section-head"><div><p className="ui-eyebrow">04 / Our work</p><h2 id="work-heading">Ideas into reality.</h2><p className="home-lead">Explore selected engineering, design and digital technology projects.</p></div><ActionLink href="/work" variant="outline">Explore work</ActionLink></div>
+     <div className="home-work-grid">{projects.map(item=><Link className="home-work-card ui-interactive" href={'/work/'+item.slug} key={item.slug}><div className="home-work-visual" aria-hidden="true">{item.asset?<Image src={item.asset} alt="" width={112} height={112} unoptimized style={{objectFit:'contain',borderRadius:'12px',background:'#EAF6FF'}}/>:<strong style={{color:'#EAF6FF',letterSpacing:'.14em'}}>{item.title}</strong>}</div><div className="home-work-copy"><p className="ui-eyebrow">{item.category}</p><h3>{item.title}</h3><p>{item.summary}</p></div></Link>)}</div>
    </section>
    <section className="home-section home-innovation" aria-labelledby="innovation-heading">
      <div className="home-innovation-art" aria-hidden="true"><div className="home-innovation-grid"/><div className="home-innovation-ring"/><div className="home-innovation-center"/></div>
