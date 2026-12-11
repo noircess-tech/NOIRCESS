@@ -58,7 +58,7 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3 lighthouse@12.8.2
           npx playwright install --with-deps chromium
-      - name: Smoke test six routes and legacy redirects
+      - name: Smoke test seven routes and legacy redirects
         run: |
           CONTACT_ALLOWED_ORIGINS=http://127.0.0.1:3000 npm start -- --hostname 127.0.0.1 --port 3000 > /tmp/noircess-next.log 2>&1 &
           server_pid=$!
@@ -67,7 +67,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 2
           done
-          for route in / /products /solutions /work /company /contact; do
+          for route in / /products /solutions /industries /work /company /contact; do
             curl --fail --silent --show-error "http://127.0.0.1:3000$route" >/dev/null
           done
           for route in /pages/about.html /pages/Team.html /pages/services.html /pages/products.html /pages/project.html /pages/contact.html /pages/pricing.html; do

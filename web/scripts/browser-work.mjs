@@ -8,7 +8,7 @@ try{
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base+'/work');
   await page.getByRole('heading',{level:1}).waitFor();
-  assert.equal(await page.locator('.work-project-card').count(),4);
+  assert.equal(await page.locator('.work-project-card').count(),4);assert.equal(await page.locator('.work-project-card .digital-visual').count(),4);
   const filters=page.getByRole('group',{name:'Project categories'});
   await filters.getByRole('button',{name:'Enterprise systems',exact:true}).click();
   await page.getByRole('status').filter({hasText:'1 project'}).waitFor();
@@ -19,11 +19,12 @@ try{
   await page.getByRole('searchbox',{name:'Search projects'}).fill('no-matching-project');
   await page.getByText('No matching projects.').waitFor();
   await page.getByRole('button',{name:'Reset filters'}).click();
-  assert.equal(await page.locator('.work-project-card').count(),4);
+  assert.equal(await page.locator('.work-project-card').count(),4);assert.equal(await page.locator('.work-project-card .digital-visual').count(),4);
   for(const [slug,title] of [['noircess-website','NOIRCESS Website'],['stoxa','STOXA'],['syvon','SYVON'],['novara','NOVARA']]){
    await page.getByRole('link',{name:'Explore '+title,exact:true}).click();
    await page.waitForURL('**/work/'+slug);
    await page.getByRole('heading',{level:1,name:title,exact:true}).waitFor();
+   assert.equal(await page.locator('main .digital-visual').count(),1);
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Work overflow '+slug+' '+width);
    if(slug!=='novara')await page.getByRole('img',{name:title+' brand asset'}).evaluate(img=>img.decode());
    if(slug!=='novara'){

@@ -1,0 +1,2 @@
+# Minimal Industries page
+Owner requested a minimal icon-led industry page showing capabilities per industry. Seven industry cards with distinct SVG icons, short descriptions and linked capability rows with smaller icons. Removed standalone product and application lists and large hero. Compact page title, responsive 3/2/1-column grid and one contact CTA. Navigation, anchors, search and sitemap unchanged. All seven capability group headings and industry icons covered by browser regression assertion. No production deployment in this change.

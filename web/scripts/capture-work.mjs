@@ -7,7 +7,7 @@ const browser=await chromium.launch({headless:true});
 try{
  for(const width of [360,1440]){
   const page=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:'dark'});
-  for(const [name,route] of [['home','/'],['company','/company'],['contact','/contact'],['work','/work'],['noircess-website','/work/noircess-website'],['stoxa','/work/stoxa'],['syvon','/work/syvon'],['novara','/work/novara']]){
+  for(const [name,route] of [['home','/'],['industries','/industries'],['products','/products'],['company','/company'],['contact','/contact'],['work','/work'],['noircess-website','/work/noircess-website'],['stoxa','/work/stoxa'],['syvon','/work/syvon'],['novara','/work/novara']]){
    await page.goto(base+route);
    await page.getByRole('heading',{level:1}).waitFor();
    await page.evaluate(async()=>{await document.fonts.ready;await Promise.all(Array.from(document.images).map(img=>{img.loading='eager';return img.decode().catch(()=>{});}));});

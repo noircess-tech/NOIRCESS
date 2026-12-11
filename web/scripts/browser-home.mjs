@@ -18,12 +18,13 @@ try{
    await button.click();
    assert.equal(await button.getAttribute('aria-pressed'),'true');
    await feature.getByRole('heading',{name:product,exact:true}).waitFor();
-   const image=feature.getByRole('img',{name:product+' brand mark'});
-   await image.waitFor();
-   await image.evaluate(img=>img.decode());
+   const visual=feature.locator('.digital-visual');await visual.waitFor();
+   if(product==='HAULO')await visual.locator('img').evaluate(img=>img.decode());else assert.equal(await visual.getAttribute('data-interface'),product.toLowerCase());
    const href=await feature.getByRole('link',{name:'Discover '+product}).getAttribute('href');
    assert.ok(href?.startsWith('/products#'));
   }
+  assert.equal(await page.locator('.home-work-card .digital-visual').count(),4);
+  assert.equal(await page.getByRole('link',{name:'Discover NOIRCESS',exact:true}).evaluate(el=>getComputedStyle(el).textDecorationLine),'none');
   const hrefs=await page.locator('main a[href^="/"]').evaluateAll(links=>[...new Set(links.map(link=>link.getAttribute('href')))]);
   for(const href of hrefs){const target=new URL(href,base);const response=await page.request.get(target.origin+target.pathname);assert.equal(response.status(),200,href);if(target.hash){const html=await response.text();assert.ok(html.includes('id="'+target.hash.slice(1)+'"'),'Missing anchor '+href);}}
   assert.deepEqual(errors,[]);

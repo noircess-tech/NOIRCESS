@@ -83,7 +83,7 @@ export function SiteHeader(){
       <Link className="brand" href="/" aria-label="NOIRCESS home">NOIRCESS<span>.</span></Link>
       <nav className="desktop-nav" aria-label="Main navigation"><NavLinks pathname={pathname}/></nav>
       <div className="header-actions">
-        <div className="desktop-appearance"><AppearanceControl/></div>
+        <AppearanceControl/>
         <button ref={searchButton} className="icon-button" type="button" aria-label="Search" aria-haspopup="dialog" aria-controls={searchOpen?"site-search":undefined} aria-expanded={searchOpen} onClick={openSearch}><GlyphIcon name="search"/></button>
         <button ref={menuButton} className="icon-button mobile-menu-button" type="button" aria-label="Open menu" aria-haspopup="dialog" aria-controls="site-menu" aria-expanded={menuOpen} onClick={()=>{menu.current?.showModal();setMenuOpen(true);}}><GlyphIcon name="menu"/></button>
       </div>
@@ -93,7 +93,6 @@ export function SiteHeader(){
       <div className="dialog-panel">
         <div className="dialog-top"><h2 id="menu-title">Explore NOIRCESS</h2><button type="button" className="icon-button" aria-label="Close menu" onClick={dismissMenu}><GlyphIcon name="close"/></button></div>
         <nav className="mobile-nav" aria-label="Mobile navigation"><NavLinks pathname={pathname} onNavigate={()=>menu.current?.close()}/></nav>
-        <div className="menu-appearance"><span>Appearance</span><AppearanceControl/></div>
       </div>
     </dialog>
     {searchOpen&&<dialog ref={search} id="site-search" className="site-dialog" aria-labelledby="search-title" onKeyDownCapture={e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();dismissSearch();}}} onCancel={e=>{e.preventDefault();dismissSearch();}} onClick={backdropClose} onClose={()=>{setQuery('');setSearchOpen(false);searchButton.current?.focus();}}>
