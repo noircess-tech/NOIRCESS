@@ -3,7 +3,7 @@ import { chromium } from 'playwright';
 const browser=await chromium.launch({headless:true});
 const base=process.env.TEST_BASE_URL || 'http://127.0.0.1:3000';
 try {
- const desktop=await browser.newPage({viewport:{width:1440,height:900}});
+ const desktop=await browser.newPage({viewport:{width:1440,height:900},colorScheme:'light'});
  const errors=[];
  desktop.on('pageerror',error=>errors.push(error.message));
  await desktop.goto(base+'/products');
@@ -32,21 +32,25 @@ try {
  await desktop.waitForURL('**/products#stoxa-enterprise-technology');
  assert.equal(await desktop.locator('#stoxa-enterprise-technology').count(),1);
  await search.waitFor({state:'hidden'});
- const appearance=desktop.getByRole('combobox',{name:'Appearance',exact:true});
- await appearance.selectOption('dark');
+ const themeButton=desktop.locator('.theme-toggle');
+ await desktop.getByRole('button',{name:'Switch to dark theme',exact:true}).waitFor();
+ assert.equal(await themeButton.getAttribute('data-theme-icon'),'sun');
+ await themeButton.click();
  await desktop.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
+ await desktop.getByRole('button',{name:'Switch to light theme',exact:true}).waitFor();
+ assert.equal(await themeButton.getAttribute('data-theme-icon'),'moon');
  await desktop.reload();
- await desktop.waitForFunction(()=>document.documentElement.dataset.theme==='dark');
- await appearance.selectOption('light');
+ await desktop.getByRole('button',{name:'Switch to light theme',exact:true}).waitFor();
+ await themeButton.click();
  await desktop.waitForFunction(()=>document.documentElement.dataset.theme==='light');
- await appearance.selectOption('system');
- await desktop.waitForFunction(()=>document.documentElement.dataset.theme==='system');
+ assert.equal(await themeButton.getAttribute('data-theme-icon'),'sun');
  const footer=desktop.getByRole('contentinfo');
  for(const [name,url] of [['NOIRCESS on Instagram','https://www.instagram.com/noircess.ke/'],['NOIRCESS on TikTok','https://www.tiktok.com/@noircess'],['Chat with NOIRCESS on WhatsApp','https://wa.me/254718724111'],['NOIRCESS on GitHub','https://github.com/noircess-tech']]){
   assert.equal(await footer.getByRole('link',{name,exact:true}).getAttribute('href'),url);
  }
- const mobile=await browser.newPage({viewport:{width:360,height:800},isMobile:true,hasTouch:true,reducedMotion:'reduce'});
+ const mobile=await browser.newPage({viewport:{width:360,height:800},isMobile:true,hasTouch:true,reducedMotion:'reduce',colorScheme:'dark'});
  await mobile.goto(base+'/');
+ const mobileTheme=mobile.getByRole('button',{name:'Switch to light theme',exact:true});await mobileTheme.click();await mobile.waitForFunction(()=>document.documentElement.dataset.theme==='light');await mobile.getByRole('button',{name:'Switch to dark theme',exact:true}).waitFor();
  const trigger=mobile.getByRole('button',{name:'Open menu',exact:true});
  await trigger.click();
  const menu=mobile.getByRole('dialog',{name:'Explore NOIRCESS'});

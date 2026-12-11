@@ -31,3 +31,5 @@ form { display:grid; gap:var(--space-4); max-width:36rem; }
 small { color:var(--text-muted); }
 
 .legal-page{max-width:52rem;margin:2rem auto;overflow-wrap:anywhere}.legal-page h2{font-size:var(--heading-md);margin-top:2rem}.footer-legal{display:flex;flex-wrap:wrap;gap:.25rem 1rem;font-size:var(--text-sm)}.footer-legal a{display:inline-flex;align-items:center;min-height:44px}.footer-bottom{flex-wrap:wrap}
+
+.section-icon{display:inline-flex;align-items:center;justify-content:center;flex:none;width:44px;height:44px;margin:0 0 1rem;border-radius:14px;border:1px solid var(--decorative-border);background:var(--glass-solid);color:var(--link);vertical-align:middle}.section-icon svg{display:block;width:24px;height:24px}.home-hero .section-icon,.products-hero .section-icon,.work-hero .section-icon,.company-hero .section-icon,.contact-hero .section-icon,.solutions-hero .section-icon,.industry-hero .section-icon,.industry-cta .section-icon,.products-cta .section-icon,.company-cta .section-icon,.work-cta .section-icon,.home-contact .section-icon{color:#B9DEFF;background:#0A1F44;border-color:#5BAFF966}
