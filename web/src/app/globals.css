@@ -6,13 +6,17 @@
 html { scroll-padding-top:6rem; }
 body { margin:0; background:var(--page-bg); color:var(--text); font:var(--text-base)/1.65 var(--font-body); min-width:0; }
 img,svg,video { max-width:100%; }
-a { color:var(--link); text-underline-offset:4px; }
+a { color:var(--link); text-decoration:none; }
+main a:not(.ui-button):not(.home-work-card){font-weight:650;}
+a:hover:not(.ui-button){text-decoration:none;}
+main p a,main dd a{font-weight:700;}
+main a:not(.ui-button):not(.home-work-card):hover{color:var(--text);}
 :focus-visible { outline:3px solid var(--focus); outline-offset:4px; }
 .shell { width:min(100% - var(--gutter) * 2,var(--content-width)); margin-inline:auto; padding-block:var(--space-6); }
 .brand { font-size:1.25rem; font-weight:800; letter-spacing:-.05em; text-decoration:none; }
 nav { display:flex; flex-wrap:wrap; align-items:center; gap:var(--space-4); }
 nav a { text-decoration:none; font-size:var(--text-sm); padding-block:.5rem; }
-nav a:hover { text-decoration:underline; }
+nav a:hover { text-decoration:none; }
 main { min-height:60vh; }
 h1,h2,h3 { font-family:var(--font-display); line-height:1.1; letter-spacing:-.045em; margin:0 0 var(--space-4); text-wrap:balance; }
 h1 { font-size:var(--heading-xl); font-weight:750; }

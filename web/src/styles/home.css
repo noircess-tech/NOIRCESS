@@ -52,7 +52,7 @@
 .home-capability {display:flex;flex-direction:column;justify-content:space-between;gap:2.3rem;min-height:14rem}
 .home-capability-icon{display:grid;place-items:center;width:3.25rem;height:3.25rem;border-radius:var(--radius-md);background:#EAF6FF;border:1px solid #B9DEFF}
 .home-capability h3 a{text-decoration:none;color:var(--text)}
-.home-capability h3 a:hover{text-decoration:underline}
+.home-capability h3 a:hover{text-decoration:none}
 .home-capability p {margin:0;color:var(--text-muted)}
 .home-work-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
 .home-work-card {display:block;min-width:0;overflow:hidden;text-decoration:none;color:var(--text);border:1px solid var(--decorative-border);border-radius:var(--radius-lg);background:var(--surface-bg)}

@@ -10,7 +10,7 @@ try {
  const nav=desktop.getByRole('navigation',{name:'Main navigation',exact:true});
  await nav.getByRole('link',{name:'Products',exact:true}).waitFor();
  assert.equal(await nav.getByRole('link',{name:'Products',exact:true}).getAttribute('aria-current'),'page');
- assert.equal(await nav.getByRole('link').count(),6);
+ assert.equal(await nav.getByRole('link').count(),7);
  await desktop.getByRole('button',{name:'Search',exact:true}).click();
  const search=desktop.getByRole('dialog',{name:'Search NOIRCESS'});
  await search.waitFor();
@@ -51,7 +51,7 @@ try {
  await trigger.click();
  const menu=mobile.getByRole('dialog',{name:'Explore NOIRCESS'});
  await menu.waitFor();
- assert.equal(await menu.getByRole('navigation').getByRole('link').count(),6);
+ assert.equal(await menu.getByRole('navigation').getByRole('link').count(),7);
  await mobile.keyboard.press('Escape');
  await menu.waitFor({state:'hidden'});
  await mobile.waitForFunction(()=>document.activeElement?.getAttribute('aria-label')==='Open menu');
