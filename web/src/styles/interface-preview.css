@@ -7,3 +7,5 @@
 .home-product-art,.product-card-art{min-height:0!important;display:block!important;background:transparent!important}
 .product-card-art::before{display:none}.home-product-feature{grid-template-columns:1fr!important}.home-work-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 @media(max-width:47.99rem){.home-work-grid{grid-template-columns:1fr!important}}
+
+.digital-placeholder{display:grid;position:absolute;inset:0;place-items:center;background:var(--glass-solid);color:var(--text);font-size:clamp(1.25rem,3vw,2.5rem);font-weight:650;letter-spacing:.12em}
