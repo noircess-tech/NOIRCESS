@@ -62,6 +62,7 @@ try {
  await mobile.getByRole('heading',{level:1,name:'Technology with purpose.',exact:true}).waitFor();
  assert.ok(await mobile.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
  assert.equal(await mobile.locator('.page-transition').evaluate(el=>getComputedStyle(el).animationName),'none');
+ await desktop.goto(base+'/industries');await desktop.getByRole('heading',{level:1,name:'Different industries. Connected possibilities.'}).waitFor();assert.equal(await desktop.locator('.industry-card').count(),7);assert.equal(await desktop.getByRole('navigation',{name:'Main navigation',exact:true}).getByRole('link',{name:'Industries',exact:true}).getAttribute('aria-current'),'page');
  const missing=await desktop.goto(base+'/not-a-page');
  assert.equal(missing.status(),404);
  await desktop.getByRole('link',{name:'Return home',exact:true}).waitFor();
