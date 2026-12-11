@@ -78,15 +78,17 @@ jobs:
           solutions_result=0
           work_result=0
           company_result=0
+          contact_result=0
           node scripts/browser-experience.mjs || shell_result=$?
           node scripts/browser-home.mjs || home_result=$?
           node scripts/browser-products.mjs || products_result=$?
           node scripts/browser-solutions.mjs || solutions_result=$?
           node scripts/browser-work.mjs || work_result=$?
           node scripts/browser-company.mjs || company_result=$?
-          echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result; products suite exit: $products_result; solutions suite exit: $solutions_result; work suite exit: $work_result; company suite exit: $company_result"
+          node scripts/browser-contact.mjs || contact_result=$?
+          echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result; products suite exit: $products_result; solutions suite exit: $solutions_result; work suite exit: $work_result; company suite exit: $company_result; contact suite exit: $contact_result"
           node scripts/capture-work.mjs
-          test "$shell_result" = 0 && test "$home_result" = 0 && test "$products_result" = 0 && test "$solutions_result" = 0 && test "$work_result" = 0 && test "$company_result" = 0
+          test "$shell_result" = 0 && test "$home_result" = 0 && test "$products_result" = 0 && test "$solutions_result" = 0 && test "$work_result" = 0 && test "$company_result" = 0 && test "$contact_result" = 0
       - name: Upload actual Work and Company page renders
         if: always()
         uses: actions/upload-artifact@v4

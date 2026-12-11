@@ -29,6 +29,7 @@ try{
    await page.getByRole('link',{name:'Discuss this solution',exact:true}).click();
    await page.waitForURL('**/contact?solution='+slug);
    await page.locator('main form').getByText(title,{exact:true}).waitFor();
+   await page.getByRole('button',{name:'Continue',exact:true}).click();
    assert.ok((await page.getByRole('textbox',{name:'Message'}).inputValue()).includes(title));
    await page.goto(base+'/solutions');
   }
