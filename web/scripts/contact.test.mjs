@@ -1,0 +1,12 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {validateEnquiry} from '../src/lib/contact.mjs';
+import {handleContact} from '../src/lib/contact-server.mjs';
+const valid={type:'project',service:'software-engineering',budget:'',name:'Test User',email:'test@example.invalid',phone:'',company:'',subject:'Test enquiry',message:'Synthetic test message only.',website:'',consent:true};
+const env={CONTACT_FORMSPREE_ENDPOINT:'https://formspree.io/f/test',UPSTASH_REDIS_REST_URL:'https://redis.example.invalid',UPSTASH_REDIS_REST_TOKEN:'test-token',CONTACT_RATE_LIMIT_SECRET:'x'.repeat(32)};
+const req=(data=valid,origin='https://example.invalid')=>new Request('https://example.invalid/api/contact',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(data)});
+test('validation rejects missing consent, honeypot, bad email and excessive text',()=>{assert.ok(validateEnquiry(valid).ok);for(const change of [{consent:false},{website:'spam'},{email:'bad'},{message:'x'.repeat(4001)},{service:'unknown'}])assert.equal(validateEnquiry({...valid,...change}).ok,false);});
+test('server rejects cross origin and missing configuration without external calls',async()=>{const never=()=>{throw Error('unexpected network')};assert.equal((await handleContact(req(valid,'https://other.invalid'),env,never)).status,403);assert.equal((await handleContact(req(),{},never)).status,503);assert.equal((await handleContact(req({...valid,website:'bot'}),env,never)).status,400);});
+test('distributed limiter blocks delivery',async()=>{let calls=0;const send=async()=>{calls++;return Response.json({result:0});};assert.equal((await handleContact(req(),env,send)).status,429);assert.equal(calls,1);});
+test('Formspree receives validated data only after limiter, success requires acknowledgement',async()=>{const calls=[];const send=async(url,opts)=>{calls.push([url,JSON.parse(opts.body)]);return Response.json(calls.length===1?{result:1}:{ok:true});};assert.equal((await handleContact(req(),env,send)).status,200);assert.equal(calls[1][0],env.CONTACT_FORMSPREE_ENDPOINT);assert.equal(calls[1][1].email,valid.email);assert.equal('website' in calls[1][1],false);assert.equal(calls[0][1][0],'EVAL');assert.ok(!JSON.stringify(calls[0][1]).includes(valid.email));});
+test('provider rejection is not success and no automatic retry',async()=>{let calls=0;const send=async()=>++calls===1?Response.json({result:1}):Response.json({ok:false},{status:400});assert.equal((await handleContact(req(),env,send)).status,502);assert.equal(calls,2);});

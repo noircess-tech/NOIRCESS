@@ -1,0 +1,2 @@
+const mapping = { 'index.html':'/', 'products.html':'/products', 'services.html':'/solutions', 'service-details.html':'/solutions', 'pricing.html':'/solutions', 'project.html':'/work', 'project-details.html':'/work', 'about.html':'/company', 'Team.html':'/company', 'team.html':'/company', 'contact.html':'/contact' };
+export const legacyRedirects = Object.entries(mapping).flatMap(([file,destination]) => ['/'+file,'/pages/'+file].map(source=>({source,destination,permanent:false})));

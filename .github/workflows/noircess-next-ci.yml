@@ -1,0 +1,120 @@
+name: NOIRCESS Next — Foundation CI
+on:
+  push:
+    branches: ['feature/noircess-next']
+  pull_request:
+    branches: ['main']
+    paths: ['web/**', 'assets/**', '.github/workflows/noircess-next-ci.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: noircess-next-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run dependency-free foundation tests
+        run: npm test
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --no-fund --no-audit
+          fi
+      - name: Recover generated lockfile without credentials
+        if: hashFiles('web/package-lock.json') != ''
+        run: |
+          node -e 'const p=require("./package-lock.json");for(const x of Object.values(p.packages||{})){if(x.resolved&&!x.resolved.startsWith("https://registry.npmjs.org/"))throw Error("Non-registry dependency");}const s=JSON.stringify(p);for(let i=0;i<s.length;i+=1200)console.log("NOIRCESS_LOCK_"+(i/1200)+":"+s.slice(i,i+1200));console.log("NOIRCESS_LOCK_END:"+s.length);'
+      - name: Preserve generated lockfile for review
+        uses: actions/upload-artifact@v4
+        with:
+          name: noircess-next-lockfile
+          path: web/package-lock.json
+          if-no-files-found: error
+      - name: Lint
+        run: npm run lint
+      - name: Build
+        run: npm run build
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Confirm public asset safety
+        run: |
+          test -d public/assets
+          test -z "$(find public/assets -type f \( -iname '*.pdf' -o -iname '*.docx' \) -print)"
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+      - name: Install browser test tooling
+        run: |
+          npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3 lighthouse@12.8.2
+          npx playwright install --with-deps chromium
+      - name: Smoke test six routes and legacy redirects
+        run: |
+          CONTACT_ALLOWED_ORIGINS=http://127.0.0.1:3000 npm start -- --hostname 127.0.0.1 --port 3000 > /tmp/noircess-next.log 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 2
+          done
+          for route in / /products /solutions /work /company /contact; do
+            curl --fail --silent --show-error "http://127.0.0.1:3000$route" >/dev/null
+          done
+          for route in /pages/about.html /pages/Team.html /pages/services.html /pages/products.html /pages/project.html /pages/contact.html /pages/pricing.html; do
+            test "$(curl --silent --output /dev/null --write-out '%{http_code}' "http://127.0.0.1:3000$route")" = 307
+            curl --fail --silent --show-error --location "http://127.0.0.1:3000$route" >/dev/null
+          done
+          test "$(curl --silent --output /dev/null --write-out '%{http_code}' http://127.0.0.1:3000/not-a-page)" = 404
+          # Run every suite independently, then propagate any failure.
+          shell_result=0
+          home_result=0
+          products_result=0
+          solutions_result=0
+          work_result=0
+          company_result=0
+          contact_result=0
+          quality_result=0
+          lighthouse_result=0
+          node scripts/browser-experience.mjs || shell_result=$?
+          node scripts/browser-home.mjs || home_result=$?
+          node scripts/browser-products.mjs || products_result=$?
+          node scripts/browser-solutions.mjs || solutions_result=$?
+          node scripts/browser-work.mjs || work_result=$?
+          node scripts/browser-company.mjs || company_result=$?
+          node scripts/browser-contact.mjs || contact_result=$?
+          echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result; products suite exit: $products_result; solutions suite exit: $solutions_result; work suite exit: $work_result; company suite exit: $company_result; contact suite exit: $contact_result"
+          node scripts/browser-quality.mjs || quality_result=$?
+          node scripts/lighthouse-quality.mjs || lighthouse_result=$?
+          node scripts/capture-work.mjs
+          test "$shell_result" = 0 && test "$home_result" = 0 && test "$products_result" = 0 && test "$solutions_result" = 0 && test "$work_result" = 0 && test "$company_result" = 0 && test "$contact_result" = 0 && test "$quality_result" = 0 && test "$lighthouse_result" = 0
+      - name: Upload actual Work and Company page renders
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: noircess-work-screenshots
+          path: /tmp/noircess-work-screenshots
+          if-no-files-found: ignore
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: noircess-quality-reports
+          path: /tmp/noircess-quality
+          if-no-files-found: ignore
+      - name: Upload validation log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: noircess-next-smoke-log
+          path: /tmp/noircess-next.log
+          if-no-files-found: ignore
