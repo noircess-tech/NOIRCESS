@@ -24,7 +24,7 @@ try{
    await page.getByRole('link',{name:'Explore '+title,exact:true}).click();
    await page.waitForURL('**/work/'+slug);
    await page.getByRole('heading',{level:1,name:title,exact:true}).waitFor();
-   assert.equal(await page.locator('main .digital-visual').count(),1);
+   assert.equal(await page.locator('main .digital-visual').count(),1);await page.locator('main .digital-visual img').evaluate(img=>img.decode());
    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Work overflow '+slug+' '+width);
    if(slug!=='novara')await page.getByRole('img',{name:title+' brand asset'}).evaluate(img=>img.decode());
    if(slug!=='novara'){

@@ -1,7 +1,7 @@
 name: NOIRCESS Next — Foundation CI
 on:
   push:
-    branches: ['feature/noircess-next']
+    branches: ['feature/noircess-next','feature/noircess-interface-assets']
   pull_request:
     branches: ['main']
     paths: ['web/**', 'assets/**', '.github/workflows/noircess-next-ci.yml']
