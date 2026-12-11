@@ -14,7 +14,7 @@ concurrency:
 jobs:
   validate:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 35
     defaults:
       run:
         working-directory: web
@@ -52,7 +52,7 @@ jobs:
         run: npm audit --omit=dev --audit-level=high
       - name: Install browser test tooling
         run: |
-          npm install --no-save --package-lock=false playwright@1.56.1
+          npm install --no-save --package-lock=false playwright@1.56.1 axe-core@4.10.3 lighthouse@12.8.2
           npx playwright install --with-deps chromium
       - name: Smoke test six routes and legacy redirects
         run: |
@@ -79,6 +79,8 @@ jobs:
           work_result=0
           company_result=0
           contact_result=0
+          quality_result=0
+          lighthouse_result=0
           node scripts/browser-experience.mjs || shell_result=$?
           node scripts/browser-home.mjs || home_result=$?
           node scripts/browser-products.mjs || products_result=$?
@@ -87,14 +89,23 @@ jobs:
           node scripts/browser-company.mjs || company_result=$?
           node scripts/browser-contact.mjs || contact_result=$?
           echo "Global experience suite exit: $shell_result; homepage suite exit: $home_result; products suite exit: $products_result; solutions suite exit: $solutions_result; work suite exit: $work_result; company suite exit: $company_result; contact suite exit: $contact_result"
+          node scripts/browser-quality.mjs || quality_result=$?
+          node scripts/lighthouse-quality.mjs || lighthouse_result=$?
           node scripts/capture-work.mjs
-          test "$shell_result" = 0 && test "$home_result" = 0 && test "$products_result" = 0 && test "$solutions_result" = 0 && test "$work_result" = 0 && test "$company_result" = 0 && test "$contact_result" = 0
+          test "$shell_result" = 0 && test "$home_result" = 0 && test "$products_result" = 0 && test "$solutions_result" = 0 && test "$work_result" = 0 && test "$company_result" = 0 && test "$contact_result" = 0 && test "$quality_result" = 0 && test "$lighthouse_result" = 0
       - name: Upload actual Work and Company page renders
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: noircess-work-screenshots
           path: /tmp/noircess-work-screenshots
+          if-no-files-found: ignore
+      - name: Upload quality reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: noircess-quality-reports
+          path: /tmp/noircess-quality
           if-no-files-found: ignore
       - name: Upload validation log
         if: always()

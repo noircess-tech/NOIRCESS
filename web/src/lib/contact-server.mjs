@@ -20,7 +20,8 @@ export async function handleContact(req,env=process.env,send=fetch){
  const {CONTACT_FORMSPREE_ENDPOINT:endpoint,UPSTASH_REDIS_REST_URL:redis,UPSTASH_REDIS_REST_TOKEN:token,CONTACT_RATE_LIMIT_SECRET:secret}=env;
  if(!endpoint||!/^https:\/\/formspree\.io\/f\/[a-zA-Z0-9]+$/.test(endpoint)||!redis||!/^https:\/\//.test(redis)||!token||!secret||secret.length<32)return response(503,'Online enquiries are temporarily unavailable. Please contact us by email or WhatsApp.');
  const data=checked.data;
- const ip=env.VERCEL==='1'?(req.headers.get('x-forwarded-for')||'unknown').split(',')[0].trim():'unknown';
+ // Do not trust a client-supplied forwarded chain outside the hosting platform.
+ const ip=env.VERCEL==='1'?(req.headers.get('x-vercel-forwarded-for')||'unknown').split(',')[0].trim():'unknown';
  const prefix='noircess:contact:v1:';
  const keys=[prefix+'ip:'+hash(secret,ip),prefix+'email:'+hash(secret,data.email.toLowerCase()),prefix+'global'];
  try{
